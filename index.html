@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brain Tumor MRI Classification · Kodanda Challa</title>
+<meta name="description" content="Compare classical machine learning, a custom CNN and ResNet50 on 7,200 brain MRI images. Explore the results, report, slides and notebooks by Kodanda Challa.">
+
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v3m-4 2 4-2 4 2M8 13v-2m4 2V8m4 5V9"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m9 0h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5H4v15h15v-5M13 4h7v7m0-7L10 14"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 22v-3c-4 .8-4-1.6-5-2.6M15 22v-3a4 4 0 0 0-1.1-3.1c3.6-.4 6.6-1.7 6.6-7a5.4 5.4 0 0 0-1.4-3.8 5 5 0 0 0-.1-3.6s-1.1-.3-3.9 1.5a13 13 0 0 0-6.2 0C6.1 1.2 5 1.5 5 1.5a5 5 0 0 0-.1 3.6 5.4 5.4 0 0 0-1.4 3.8c0 5.3 3 6.6 6.6 7A4 4 0 0 0 9 19"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
+</svg>
+<a class="skip" href="#overview">Skip to project</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#overview"><img src="assets/logo.svg" alt="" width="34" height="34">Brain <strong>MRI</strong></a>
+  <nav id="nav" aria-label="Project">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#documents">Documents</a>
+    <a href="#approaches">Approaches</a>
+    <a href="#results">Results</a>
+    <a href="#run">Run locally</a>
+  </nav>
+  <a class="btn repo" href="https://github.com/kodandachalla/Brain-Tumor_MRI-Images_Classification" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+  <button class="icon menu" aria-controls="nav" aria-label="Navigation menu" aria-expanded="false"><svg class="glyph" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main id="overview">
+  <div class="hero"><div class="wrap intro">
+    <div class="lead">
+      <div class="eyebrow">Machine learning study</div>
+      <h1>Brain tumor<br><span>MRI classification</span></h1>
+      <p>Compare classical machine learning, a custom CNN and ResNet50 across 7,200 MRI scans. Explore how Grad-CAM and LIME explain individual predictions.</p>
+      <div class="actions">
+        <a class="btn main" href="#documents" data-open="report"><svg class="glyph" aria-hidden="true"><use href="#i-book"/></svg> View report</a>
+        <a class="btn" href="#documents" data-open="slides"><svg class="glyph" aria-hidden="true"><use href="#i-slide"/></svg> View presentation</a>
+      </div>
+    </div>
+    <figure class="art">
+      <div class="screen">
+        <svg id="sample" role="img" aria-label="Glioma sample MRI" viewBox="1053 59 324 324"><image href="assets/samples.png" width="1389" height="1548"/></svg>
+        <span>MRI</span><span class="tr">01 / 04</span>
+      </div>
+      <figcaption class="choice" aria-label="Select an MRI example"><button aria-pressed="true">Glioma</button><button aria-pressed="false">Meningioma</button><button aria-pressed="false">Pituitary</button><button aria-pressed="false">No tumor</button></figcaption>
+    </figure>
+  </div></div>
+  <div class="metrics"><dl class="wrap">
+    <div><dt>MRI images</dt><dd>7,200</dd></div>
+    <div><dt>Training images</dt><dd>5,600</dd></div>
+    <div><dt>Test images</dt><dd>1,600</dd></div>
+    <div><dt>Classes</dt><dd>4</dd></div>
+    <div><dt>Best test accuracy</dt><dd>90.56% · SVM</dd></div>
+  </dl></div>
+  <section class="wrap" id="documents">
+    <div class="section-title">
+      <h2>Project documents</h2>
+      <div class="choice" role="group" aria-label="Choose a document">
+        <button data-doc="report" aria-pressed="true"><svg class="glyph" aria-hidden="true"><use href="#i-doc"/></svg> Report</button>
+        <button data-doc="slides" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#i-slide"/></svg> Presentation</button>
+      </div>
+    </div>
+    <div id="reader" class="viewer" role="region" aria-label="PDF viewer" tabindex="0">
+      <div class="tools">
+        <button class="icon" id="toc" title="Contents" aria-label="Contents" aria-controls="outline" aria-expanded="true"><svg class="glyph" aria-hidden="true"><use href="#i-pages"/></svg></button>
+        <span class="filename" id="filename">Project report</span>
+        <div class="pager">
+          <button class="icon" id="prev" title="Previous page" aria-label="Previous page"><svg class="glyph" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <input id="page" type="number" min="1" max="24" value="1" aria-label="Page number">
+          <span id="total">/ 24</span>
+          <button class="icon" id="next" title="Next page" aria-label="Next page"><svg class="glyph" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="zoom">
+          <button class="icon" id="smaller" aria-label="Zoom out" title="Zoom out"><svg class="glyph" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <button id="scale" title="Reset zoom" aria-label="Reset zoom">100%</button>
+          <button class="icon" id="bigger" aria-label="Zoom in" title="Zoom in"><svg class="glyph" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <a class="icon" id="original" title="Open PDF in new tab" aria-label="Open PDF in new tab" href="Readme/Brain_Tumor_ML_Project_Report.pdf" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="icon" id="download" title="Download PDF" aria-label="Download PDF" href="Readme/Brain_Tumor_ML_Project_Report.pdf" download><svg class="glyph" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <button class="icon" id="fill" title="Expand viewer" aria-label="Expand viewer" aria-pressed="false"><svg class="glyph" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      </div>
+      <div class="view">
+        <aside id="outline" aria-label="Document contents"></aside>
+        <div id="paper" tabindex="0" aria-label="Document page">
+          <span class="status" role="status">Loading PDF…</span>
+        </div>
+      </div>
+      <div id="announcement" class="sr" aria-live="polite"></div>
+    </div>
+
+    <div class="files">
+      <a href="Readme/Brain_Tumor_ML_Project_Report.pdf" target="_blank" rel="noopener">Report PDF ↗</a>
+      <a href="assets/presentation.pdf" target="_blank" rel="noopener">Presentation PDF ↗</a>
+      <a download href="Readme/Brain_Tumor_ML_Project_Report.docx">Word report ↓</a>
+      <a download href="Readme/Brain_Tumor_ML_Presentation.pptx">PowerPoint ↓</a>
+      <button id="native" aria-pressed="false">Embed original PDF</button>
+    </div>
+  </section>
+  <div class="tint">
+<section class="wrap block" id="approaches">
+
+<h2>Three approaches to classification</h2>
+<div class="cards">
+<article>
+<svg viewBox="0 0 80 56" role="img" aria-label="SVM decision boundary separating two classes">
+  <path stroke="#92bbf9" stroke-dasharray="3 4" d="M10 46 47 5M33 51 70 10"/>
+  <path stroke="#153c77" stroke-width="2.6" d="M20 51 60 5"/>
+  <g fill="#1464df" stroke="none">
+    <circle cx="15" cy="13" r="4"/><circle cx="29" cy="18" r="4"/><circle cx="15" cy="29" r="4"/><circle cx="33" cy="7" r="3"/>
+  </g>
+  <path fill="#21b8c5" stroke="none" d="m47 38 6 10H41zm14-11 6 10H55zm6 14 6 10H61zm1-26 5 9H63z"/>
+</svg>
+<h3>Classical ML</h3><b>KNN · SVM · Random Forest</b>
+<p>Convert each scan into numbers that describe edges (HOG) and texture (GLCM). Reduce the feature set with PCA and compare three tuned classifiers.</p>
+<p>The support vector machine scored highest, ahead of KNN at 90.06% and Random Forest at 85.75%.</p>
+<a href="ML_Project_1.html">Explore notebook 01 →</a>
+</article>
+<article>
+<svg viewBox="0 0 80 56" role="img" aria-label="Convolution filter mapping a pixel region to a feature map">
+  <rect x="3" y="10" width="36" height="36" rx="3" fill="#e1efff"/>
+  <path stroke="#91b9ef" d="M12 11v34m9-34v34m9-34v34M4 19h34M4 28h34M4 37h34"/>
+  <path d="M30 19 56 16M30 37 56 24" stroke-dasharray="3 3"/>
+  <path fill="#1363df" d="M12 19h18v18H12z"/><path stroke="white" d="M21 20v16M13 28h16"/>
+  <rect x="52" y="16" width="24" height="24" rx="2" fill="#d9f6f7" stroke="#098c9f"/>
+  <path stroke="#098c9f" d="M60 17v22m8-22v22M53 24h22M53 32h22"/>
+  <path fill="#1464df" d="M52 16h8v8h-8z"/>
+</svg>
+<h3>Custom CNN</h3><b>Deep learning · Grad-CAM</b>
+<p>Train a convolutional neural network from scratch on 224 × 224 images. The filters learn spatial patterns directly from the training scans.</p>
+<p>Grad-CAM uses gradients from the network to highlight regions that contributed to a class score.</p>
+<a href="ML_Project_2.html">Explore notebook 02 →</a>
+</article>
+<article>
+<svg viewBox="0 0 80 56" role="img" aria-label="Transferring learned features from a pretrained network to a new classifier">
+  <g stroke="#86afe7">
+    <path d="M7 10 25 19 7 28 25 37 7 46M7 10 25 37M7 46 25 19"/>
+    <path d="M55 19 73 10M55 19 73 28 55 37 73 46M55 19 73 46M55 37 73 10"/>
+  </g>
+  <g fill="#1464df" stroke="none">
+    <circle cx="7" cy="10" r="4"/><circle cx="7" cy="28" r="4"/><circle cx="7" cy="46" r="4"/>
+    <circle cx="25" cy="19" r="5"/><circle cx="25" cy="37" r="5"/>
+    <circle cx="55" cy="19" r="5"/><circle cx="55" cy="37" r="5"/>
+  </g>
+  <path d="M32 28h15m-6-6 6 6-6 6" stroke="#12396f" stroke-width="3"/>
+  <g fill="#12a8ba" stroke="none">
+    <circle cx="73" cy="10" r="4"/><circle cx="73" cy="28" r="4"/><circle cx="73" cy="46" r="4"/>
+  </g>
+</svg>
+<h3>Transfer learning</h3><b>ResNet50 · LIME</b>
+<p>Start with features learned by ResNet50 on ImageNet. Adapt the network to predict the four MRI classes using the project’s labeled scans.</p>
+<p>LIME hides different image regions and measures how those changes affect an individual prediction.</p>
+<a href="ML_Project_3.html">Explore notebook 03 →</a>
+</article>
+</div>
+</section>
+<section id="results" class="wrap block">
+
+<h2>Test accuracy by model</h2>
+<div class="results">
+<div class="chart">
+<div>Tuned SVM <strong>90.56%</strong></div><meter value="90.56" max="100">90.56%</meter>
+<div>ResNet50 <strong>89.81%</strong></div><meter value="89.81" max="100">89.81%</meter>
+<div>Custom CNN <strong>81.87%</strong></div><meter value="81.87" max="100">81.87%</meter>
+</div>
+<div><p>The tuned SVM led ResNet50 by 0.75 percentage points in the report. ResNet50 improved on the custom CNN by 7.94 points.</p>
+<p>The project used 5,600 training images and 1,600 test images from the <a href="https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset">Kaggle MRI dataset ↗</a>. These results describe this dataset only. The models have no established clinical use.</p></div>
+</div>
+<details><summary>Why do some notebook scores differ?</summary><p>The chart follows the report and slides. The saved ML_Project notebooks show 90.56% for SVM, 82.25% for CNN and 89.19% for ResNet50. The HTML exports linked above show 90.56%, 81.88% and 89.81%, respectively. The repository does not establish a single cause for these differences.</p></details>
+</section>
+
+<div class="tint">
+<section class="wrap" id="run">
+<h2>Run locally</h2>
+<ol class="steps">
+<li><h3>Clone the repository</h3>
+<pre><code>git clone https://github.com/kodandachalla/Brain-Tumor_MRI-Images_Classification.git
+cd Brain-Tumor_MRI-Images_Classification</code></pre></li>
+<li><h3>Prepare the images</h3>
+<p>Download the <a href="https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset">Brain Tumor MRI Dataset ↗</a> and extract it under <code>Dataset_MRI</code> in the project folder. Check that it contains the Training and Testing folders.</p></li>
+<li><h3>Install dependencies and launch Jupyter</h3>
+<p>Run these commands in a Python virtual environment. Open ML_Project_1.ipynb for classical models, ML_Project_2.ipynb for the CNN or ML_Project_3.ipynb for ResNet50. Check the dataset path before running the cells.</p>
+<pre><code>python -m pip install -r requirements.txt jupyter
+python -m jupyter notebook</code></pre></li>
+</ol>
+</section>
+</div>
+</main>
+<footer class="wrap"><span><strong>Kodanda Challa</strong> · Brain Tumor MRI Classification</span><a href="#overview">Back to top ↑</a></footer>
+</body>
+</html>
